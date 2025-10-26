@@ -36,3 +36,30 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Backend/Manim specific
+apps/backend/videos/
+apps/backend/tmp/
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Database
+apps/backend/.env
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.fleet/
+
+# OS
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# TypeScript
+*.tsbuildinfo

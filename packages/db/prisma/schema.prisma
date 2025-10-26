@@ -1,0 +1,45 @@
+// Datasource and Generator
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Initial tables
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects  Project[]
+}
+
+model Project {
+  id         String    @id @default(cuid())
+  title      String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  // owner
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  // scenes
+  scenes     Scene[]
+}
+
+model Scene {
+  id         String    @id @default(cuid())
+  index      Int
+  prompt     String
+  code       String
+  videoUrl   String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  projectId  String
+  project    Project   @relation(fields: [projectId], references: [id])
+}
